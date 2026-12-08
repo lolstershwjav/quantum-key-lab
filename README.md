@@ -1,17 +1,23 @@
 # Quantum Key Lab
 
-A dependency-free Python simulation of BB84 quantum key distribution. Alice prepares one of four single-qubit states using the Z or X basis. Bob independently chooses a measurement basis. A matching basis recovers Alice's bit in the ideal channel. Measuring in the other basis yields a uniformly random bit.
+A dependency-free Python simulation of the BB84 quantum key distribution protocol. Alice prepares one of four single-qubit states in the Z or X basis; Bob independently measures in a randomly selected basis. Matching-basis rounds are sifted and a sample is used to estimate the quantum bit error rate (QBER).
 
-| Basis | Bit 0 | Bit 1 |
-| --- | --- | --- |
-| Z | \|0⟩ | \|1⟩ |
-| X | \|+⟩ | \|−⟩ |
-
-Alice and Bob keep matching-basis rounds and disclose a random sample to estimate the quantum bit error rate (QBER). The optional noise parameter models independent flips of the measured bits.
+## Run
 
 ```bash
 python3 bb84.py --seed 42
 python3 bb84.py --seed 42 --noise 0.10
 ```
 
-Expect zero sampled errors in the ideal run and roughly 10% in the noisy run. Finite samples vary. This educational model uses ideal measurement probabilities and omits authenticated classical communication, error correction, and privacy amplification. It never exports key material.
+## Tests
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -q
+```
+
+GitHub Actions runs the tests on pushes and pull requests. The simulation is educational: it uses ideal measurement probabilities and independent bit flips. It omits authenticated classical communication, error correction, privacy amplification, and a physical quantum device. It does not export or store key material.
+
+## Security and responsible use
+
+Do not treat this simplified simulation as a production cryptographic implementation. Never use it to protect real secrets. See [SECURITY.md](SECURITY.md) for vulnerability reporting.
